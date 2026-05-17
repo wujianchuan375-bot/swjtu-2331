@@ -1,0 +1,29 @@
+-- 补齐 PREDICT_TASKS 与 ORM 一致的 CREATED_AT / COMPLETED_AT（若已存在则跳过）
+-- 以拥有该表的 schema 用户执行（例如 SYS 或 model_platform_user）
+
+SET SERVEROUTPUT ON
+
+DECLARE
+  v_cnt NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO v_cnt FROM user_tab_columns
+   WHERE table_name = 'PREDICT_TASKS' AND column_name = 'CREATED_AT';
+  IF v_cnt = 0 THEN
+    EXECUTE IMMEDIATE q'[ALTER TABLE PREDICT_TASKS ADD CREATED_AT TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL]';
+    DBMS_OUTPUT.PUT_LINE('Added CREATED_AT');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('CREATED_AT already exists');
+  END IF;
+
+  SELECT COUNT(*) INTO v_cnt FROM user_tab_columns
+   WHERE table_name = 'PREDICT_TASKS' AND column_name = 'COMPLETED_AT';
+  IF v_cnt = 0 THEN
+    EXECUTE IMMEDIATE q'[ALTER TABLE PREDICT_TASKS ADD COMPLETED_AT TIMESTAMP]';
+    DBMS_OUTPUT.PUT_LINE('Added COMPLETED_AT');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('COMPLETED_AT already exists');
+  END IF;
+END;
+/
+
+EXIT;

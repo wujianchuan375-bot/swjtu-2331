@@ -1,0 +1,6 @@
+#后端启动
+conda activate wjc
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+#前端启动
+npm start

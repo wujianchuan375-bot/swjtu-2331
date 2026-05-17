@@ -1,0 +1,7 @@
+
+[[proxies]]
+name = "local-service"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 3001
+remotePort = 3001
